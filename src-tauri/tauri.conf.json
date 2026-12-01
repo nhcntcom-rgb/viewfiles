@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "viewfiles",
+  "version": "0.1.0",
+  "identifier": "com.ntcom.viewfiles",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "viewfiles",
+        "url": "index.html",
+        "width": 1180,
+        "height": 740,
+        "minWidth": 640,
+        "minHeight": 420
+      }
+    ],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": ["**"]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "publisher": "NTCOM Co., Ltd.",
+    "copyright": "Copyright © 2026 NTCOM Co., Ltd. MIT License.",
+    "category": "Utility",
+    "shortDescription": "Fast file manager",
+    "longDescription": "viewfiles: a file manager that never waits on the disk. Name index search, Space preview, ZIP and 7z as folders. Windows and macOS.",
+    "homepage": "https://github.com/nhcntcom-rgb/viewfiles",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "13.0",
+      "signingIdentity": "-"
+    },
+    "windows": {
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "http://ts.ssl.com",
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

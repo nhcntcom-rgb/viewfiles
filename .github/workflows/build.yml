@@ -1,0 +1,73 @@
+name: build
+
+on:
+  push:
+    branches: [main, "feat/**", "fix/**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            args: --target universal-apple-darwin
+            bundle: target/universal-apple-darwin/release/bundle
+          - os: windows-latest
+            args: ""
+            bundle: target/release/bundle
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ runner.os == 'macOS' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install Tauri CLI
+        run: npm install
+
+      - name: Unit tests
+        run: cargo test -p vf-core
+
+      - name: Build
+        shell: bash
+        run: npx tauri build ${{ matrix.args }}
+
+      - name: Collect installers
+        shell: bash
+        run: |
+          mkdir -p dist
+          B="${{ matrix.bundle }}"
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            cp "$B"/dmg/*.dmg dist/
+            (cd "$B/macos" && ditto -c -k --keepParent viewfiles.app "$GITHUB_WORKSPACE/dist/viewfiles_macos_universal.app.zip")
+          else
+            cp "$B"/nsis/*.exe "$B"/msi/*.msi dist/
+            cp target/release/viewfiles.exe "dist/viewfiles_portable_x64.exe"
+          fi
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: viewfiles-${{ runner.os }}
+          path: dist/*
+
+      - name: Draft release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          files: dist/*

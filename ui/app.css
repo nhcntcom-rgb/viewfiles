@@ -1,0 +1,23 @@
+:root{--bg:#faf7f4;--side:#f1ebe5;--line:#e4dbd2;--fg:#2b2622;--muted:#8a7f76;--acc:#c96442;--sel:#f3dccf;font:13px/1.4 "Segoe UI",-apple-system,Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#1f1d1b;--side:#262320;--line:#3a3530;--fg:#ece6e0;--muted:#9a9089;--sel:#4a3329}}
+*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;background:var(--bg);color:var(--fg);overflow:hidden}
+aside{width:210px;background:var(--side);border-right:1px solid var(--line);padding:8px;overflow:auto}
+.sec{font-size:11px;text-transform:uppercase;color:var(--muted);margin:10px 6px 4px}
+.place{padding:4px 8px;border-radius:6px;cursor:default;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.place:hover{background:var(--line)}.muted{color:var(--muted);font-size:11px;margin:12px 6px}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+header{display:flex;gap:6px;padding:8px;border-bottom:1px solid var(--line)}
+header input{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+#addr{flex:1}#q{width:220px}button{background:none;border:1px solid var(--line);border-radius:6px;color:var(--fg);padding:3px 9px}
+#cols,.row{display:grid;grid-template-columns:1fr 110px 150px;padding:0 12px;gap:8px}
+#cols{color:var(--muted);font-size:12px;height:26px;align-items:center;border-bottom:1px solid var(--line)}#cols span{cursor:default}
+#list{flex:1;overflow:auto;position:relative;outline:none}#rows{position:absolute;left:0;right:0;top:0}
+.row{height:26px;align-items:center;white-space:nowrap}.row span{overflow:hidden;text-overflow:ellipsis}
+.row.sel{background:var(--sel)}.c-size,.c-mod{color:var(--muted);text-align:right}
+.ico{display:inline-block;width:18px}footer{padding:4px 12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+#look{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center}
+#lookbox{background:var(--bg);width:80vw;height:82vh;border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+#looktitle{padding:8px 12px;border-bottom:1px solid var(--line);font-weight:600}
+#lookbody{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center}
+#lookbody img,#lookbody video{max-width:100%;max-height:100%}#lookbody iframe{width:100%;height:100%;border:0}
+#lookbody pre{align-self:stretch;width:100%;margin:0;padding:12px;font:12px/1.5 Consolas,Menlo,monospace;white-space:pre-wrap}

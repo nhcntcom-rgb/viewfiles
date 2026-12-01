@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>viewfiles</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<aside id="side">
+  <div class="sec">Vị trí</div><div id="places"></div>
+  <div class="sec">Ghim</div><div id="pins"></div>
+  <div id="ixstat" class="muted"></div>
+</aside>
+<main>
+  <header>
+    <button id="back" title="Lùi (Alt+←)">←</button>
+    <button id="up" title="Lên (Alt+↑)">↑</button>
+    <input id="addr" spellcheck="false" title="Ctrl+L">
+    <input id="q" placeholder="Tìm tên (Ctrl+F)" spellcheck="false">
+    <button id="pin" title="Ghim thư mục này">☆</button>
+  </header>
+  <div id="cols"><span class="c-name" data-k="name">Tên</span><span class="c-size" data-k="size">Kích thước</span><span class="c-mod" data-k="modified">Sửa đổi</span></div>
+  <div id="list" tabindex="0"><div id="spacer"></div><div id="rows"></div></div>
+  <footer id="status"></footer>
+</main>
+<div id="look" hidden><div id="lookbox"><div id="looktitle"></div><div id="lookbody"></div></div></div>
+<script src="app.js"></script>
+</body>
+</html>
