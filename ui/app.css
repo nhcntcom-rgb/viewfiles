@@ -15,6 +15,7 @@ header input{background:var(--bg);color:var(--fg);border:1px solid var(--line);b
 .row{height:26px;align-items:center;white-space:nowrap}.row span{overflow:hidden;text-overflow:ellipsis}
 .row.sel{background:var(--sel)}.c-size,.c-mod{color:var(--muted);text-align:right}
 .ico{display:inline-block;width:18px}footer{padding:4px 12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+[hidden]{display:none!important}
 #look{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center}
 #lookbox{background:var(--bg);width:80vw;height:82vh;border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
 #looktitle{padding:8px 12px;border-bottom:1px solid var(--line);font-weight:600}

@@ -194,3 +194,6 @@ async function pollIndex() {
   $("list").focus();
   pollIndex();
 })();
+
+// Click outside the preview box closes it
+$("look").addEventListener("click", (ev) => { if (ev.target.id === "look") closeLook(); });
